@@ -1,0 +1,54 @@
+Algorithm distinct_sum
+Variables
+    T1, T2 : array of integers
+    n1, n2 : integer
+    i, j   : integer
+    sum    : integer
+    found  : boolean
+
+Begin
+    sum ← 0
+
+    // Read sizes
+    Read n1
+    Read n2
+
+    // Read arrays
+    For i ← 1 to n1 Do
+        Read T1[i]
+    EndFor
+
+    For i ← 1 to n2 Do
+        Read T2[i]
+    EndFor
+
+    // Elements of T1 not in T2
+    For i ← 1 to n1 Do
+        found ← False
+        For j ← 1 to n2 Do
+            If T1[i] = T2[j] Then
+                found ← True
+            EndIf
+        EndFor
+
+        If found = False Then
+            sum ← sum + T1[i]
+        EndIf
+    EndFor
+
+    // Elements of T2 not in T1
+    For i ← 1 to n2 Do
+        found ← False
+        For j ← 1 to n1 Do
+            If T2[i] = T1[j] Then
+                found ← True
+            EndIf
+        EndFor
+
+        If found = False Then
+            sum ← sum + T2[i]
+        EndIf
+    EndFor
+
+    Print "The sum of distinct elements is:", sum
+End
